@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TurboTable: High-Performance Table Viz Extension for Tableau | FLYTE, LLC</title>
+<meta name="description" content="TurboTable renders 500,000+ row tables in Tableau on an HTML5 Canvas grid with a Web Worker columnar engine. Free on Tableau Desktop and Public." />
+<link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./index.html">Turbo<span>Table</span></a>
+  <nav><a class="active" href="./index.html">Home</a><a href="./docs.html">Docs</a><a href="./privacy.html">Privacy</a><a href="./support.html">Support</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>500,000-row tables in Tableau, scrolling at 60 fps.</h1>
+  <p class="lead">TurboTable is a Tableau Viz Extension that draws your table on an HTML5 Canvas and handles sorting, filtering, and search in an off-main-thread Web Worker. Everything runs inside Tableau. No data leaves your session.</p>
+  <a class="btn" href="#pricing">See pricing</a>
+  <a class="btn alt" href="./docs.html">Author guide</a>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Verified performance: 500,000 rows x 20 columns</h2>
+  <p>Measured in headless Chromium against the production bundle, served with a strict Content Security Policy, with Max Records set to All.</p>
+  <div class="grid g4">
+    <div class="card stat"><div class="n" id="stat-fps">60.9 FPS</div><div class="l">Rapid scroll across all 500,000 rows (16.8 ms p99 frame time)</div></div>
+    <div class="card stat"><div class="n" id="stat-sort">48.6 ms</div><div class="l">Numeric sort of 500,000 rows (string sort 4.9 ms)</div></div>
+    <div class="card stat"><div class="n" id="stat-search">22.4 ms</div><div class="l">Global search across 500,000 rows</div></div>
+    <div class="card stat"><div class="n">0</div><div class="l">External network requests, CSP violations, and telemetry</div></div>
+  </div>
+  <p style="color:var(--muted);font-size:14px">Full 500,000-row ingest: <span id="stat-ingest">885 ms</span>. Main-thread peak JS heap: 11.6 MB. Verified with <code>@tableau/tabextsandbox</code>: 0 CSP violations, 0 console errors.</p>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>Built for large worksheets</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Canvas 2D virtualized grid</h3><p>Headers, pinned columns, zebra stripes, color scales, and data bars are painted on Canvas. No DOM row churn while you scroll.</p></div>
+    <div class="card"><h3>Max Records paging</h3><p>Open huge sheets 50,000 rows at a time (configurable) with Prev / Next paging and background prefetch of the next page, or choose All.</p></div>
+    <div class="card"><h3>Enterprise Scale settings</h3><p>Require-filter gate, parameter-driven Server Windowing, row and cell budgets, column projection, Float32 mode, and ingest tuning.</p></div>
+    <div class="card"><h3>Dashboard Actions</h3><p>Row click and hover drive Tableau Filter, Highlight, URL, Parameter, and Set actions on other sheets.</p></div>
+    <div class="card"><h3>Date filters and colors</h3><p>From/To date pickers with presets (Last 7d, 30d, 90d, YTD, This Year, Last Year), plus theme presets and custom color pickers.</p></div>
+    <div class="card"><h3>Offline licensing</h3><p>License keys are Ed25519 signatures verified locally with the browser Web Crypto API. No license server calls.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <img src="./screenshots/01-main-500k-grid.png" alt="TurboTable 500,000-row grid with Max Records pager" />
+    <img src="./screenshots/02-date-filter-and-colors.png" alt="Date filter popover and Colors theme settings" />
+    <img src="./screenshots/03-enterprise-scale-drawer.png" alt="Enterprise Scale and Performance drawer" />
+    <img src="./screenshots/04-cloud-trial-and-license.png" alt="Cloud trial pill and License dialog" />
+  </div>
+</div></section>
+
+<section id="pricing" style="background:#fff"><div class="wrap">
+  <h2>Pricing</h2>
+  <p>Flat per-site pricing with unlimited workbooks and unlimited viewers. Sold by FLYTE, LLC through Lemon Squeezy, our merchant of record.</p>
+  <div class="grid g3">
+    <div class="card price">
+      <h3>Free</h3><div class="amt">$0</div>
+      <ul><li>Unlimited rows on Tableau Desktop and Tableau Public, forever</li><li>Zero-signup 14-day full-speed trial on Tableau Cloud and Tableau Server, with unlimited rows</li><li>After the trial the table stays readable and shows a dismissible upgrade banner</li></ul>
+    </div>
+    <div class="card price featured">
+      <h3>Pro</h3><div class="amt">$29<span style="font-size:16px;font-weight:500">/mo</span> or $249<span style="font-size:16px;font-weight:500">/yr</span></div>
+      <ul><li>Per Tableau Site</li><li>Unlimited rows, workbooks, and viewers</li><li>Offline license key delivered by email after checkout</li></ul>
+      <a class="btn" id="checkout-pro-monthly" href="#checkout-pro-monthly">Buy Pro monthly</a>
+      <span class="placeholder">Placeholder: paste the Lemon Squeezy Pro $29/mo checkout URL here on Jan 4</span>
+      <a class="btn alt" id="checkout-pro-annual" href="#checkout-pro-annual">Buy Pro annual</a>
+      <span class="placeholder">Placeholder: paste the Lemon Squeezy Pro $249/yr checkout URL here on Jan 4</span>
+    </div>
+    <div class="card price">
+      <h3>Enterprise</h3><div class="amt">$990<span style="font-size:16px;font-weight:500">/yr</span></div>
+      <ul><li>Unlimited Tableau sites (Dev, QA, Prod)</li><li>Everything in Pro</li><li>Invoice and W-9 available on request</li></ul>
+      <a class="btn" id="checkout-enterprise" href="#checkout-enterprise">Buy Enterprise</a>
+      <span class="placeholder">Placeholder: paste the Lemon Squeezy Enterprise $990/yr checkout URL here on Jan 4</span>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">TurboTable is published by FLYTE, LLC. Support: <a href="mailto:charlie.bryan@mail.grokbot.com">charlie.bryan@mail.grokbot.com</a> &middot; <a href="./privacy.html">Privacy</a> &middot; <a href="./support.html">Support</a> &middot; <a href="./docs.html">Docs</a></div></footer>
+</body>
+</html>
